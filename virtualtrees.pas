@@ -9318,7 +9318,7 @@ begin
   // Blit the result to target.
   with TWithSafeRect(R) do
     {$ifdef LCLCocoa}
-    StretchBlt(DC, Left, Top, Right - Left, Bottom - Top,
+    StretchBlt(DC, Left, Top, Round(Right * sc) - Left, Round(Bottom * sc) - Top,
       FHeaderBitmap.Canvas.Handle,
       Left, Top,
       FHeaderBitmap.Width, FHeaderBitmap.Height,
@@ -31226,11 +31226,11 @@ begin
                     StretchBlt(
                       TargetCanvas.Handle,
                       Left,
-                      Top {$ifdef ManualClipNeeded} + YCorrect{$endif},
-                      PaintWidth, PaintInfo.Node.NodeHeight,
+                      Top {$ifdef ManualClipNeeded} + Round(YCorrect * sc){$endif},
+                      Round(PaintWidth * sc), Round(PaintInfo.Node.NodeHeight * sc),
                       Canvas.Handle,
                       Window.Left,
-                      {$ifdef ManualClipNeeded}YCorrect{$else}0{$endif},
+                      {$ifdef ManualClipNeeded}Round(YCorrect * sc){$else}0{$endif},
                       NodeBitmap.Width, NodeBitmap.Height,
                       SRCCOPY
                     );
