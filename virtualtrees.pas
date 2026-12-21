@@ -9421,15 +9421,14 @@ var
       end
       else
       begin
+        // Fill first: some themes (GTK) draw a partly transparent header and
+        // the reused header bitmap would show stale content through it.
+        Brush.Color := FHeader.FBackground;
+        FillRect(BackgroundRect);
         if tsUseThemes in FHeader.Treeview.FStates then
         begin
           Details := StyleServices.GetElementDetails(thHeaderItemRightNormal);
           StyleServices.DrawElement(Handle, Details, BackgroundRect, @BackgroundRect);
-        end
-        else
-        begin
-          Brush.Color := FHeader.FBackground;
-          FillRect(BackgroundRect);
         end;
       end;
     end;
